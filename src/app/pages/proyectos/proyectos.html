@@ -1,0 +1,40 @@
+<section id="proyectos" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 id="projects-title" class="center">Proyectos y Obras de Arte</h2>
+    <p class="center muted">Múltiples proyectos y una muestra de la API externa.</p>
+
+    @if (loading) {
+      <div class="center" style="padding: 40px; color: var(--accent);">Cargando obras de arte...</div>
+    }
+
+    @if (!loading && artworks.length > 0) {
+      <div class="gallery">
+        
+        @for (artwork of artworks; track artwork.id) {
+          <article class="tile">
+            <img 
+              [src]="getImageUrl(artwork.image_id)" 
+              [alt]="artwork.thumbnail.alt_text" 
+              onerror="this.src='https://via.placeholder.com/400x180?text=No+Image'"
+            >
+            <figcaption>
+              <h3>{{ artwork.title }}</h3>
+              @if (artwork.artist_title) {
+                <p class="small muted">Por: {{ artwork.artist_title }}</p>
+              } @else {
+                <p class="small muted">Artista desconocido</p>
+              }
+              <div class="tags" aria-label="Tecnologías">
+                <span class="tag">API Externa</span>
+                <span class="tag">Angular</span>
+              </div>
+            </figcaption>
+          </article>
+        }
+        
+      </div>
+    } @else if (!loading && artworks.length === 0) {
+      <div class="center" style="padding: 40px; color: #ef4444;">No se pudieron cargar las obras de arte.</div>
+    }
+  </div>
+</section>
